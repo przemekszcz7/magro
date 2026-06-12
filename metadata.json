@@ -1,0 +1,6 @@
+{
+  "name": "MAGRO - Usługi Kominiarsko-Gazowe Łódź",
+  "description": "Profesjonalne usługi kominiarskie i gazowe w Łodzi. Wieloletnie doświadczenie, rzetelne wykonanie, nowoczesna diagnostyka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

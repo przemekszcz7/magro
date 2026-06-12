@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAGRO — Usługi Kominiarsko-Gazowe | Łódź</title>
+  
+  <!-- FAVICON -->
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/jkQVcTzB/684167841-122094230577303519-5458006269159826734-n.jpg">
+  
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    /* TYPOGRAPHY & COLORS */
+    :root {
+      --black: #111111;
+      --black-deep: #0a0a0a;
+      --dark: #222222;
+      --mid: #444444;
+      --gray: #888888;
+      --gray-light: #cccccc;
+      --gray-lighter: #e8e8e4;
+      --rule: #e0e0e0;
+      --off-white: #f7f5f2;
+      --white: #ffffff;
+      --amber: #c8923a;
+      --amber-light: #dba85a;
+      --font-display: 'DM Serif Display', serif;
+      --font-sans: 'DM Sans', sans-serif;
+    }
+
+    /* GLOBAL RESET - SHARP GEOMETRY */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: 0 !important; /* No border-radius anywhere */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      color: var(--black);
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--white);
+    }
+
+    /* GENERAL UTILITIES */
+    .container-custom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 400;
+    }
+
+    p {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--mid);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* TEXT WATERMARKS */
+    .watermark-num {
+      font-family: var(--font-display);
+      font-size: 8rem;
+      line-height: 1;
+      color: var(--gray-lighter);
+      opacity: 0.8;
+      position: absolute;
+      top: -2rem;
+      left: -1rem;
+      z-index: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* SECTION MARKER */
+    .section-marker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-marker span.diamond {
+      color: var(--amber);
+      font-size: 0.8rem;
+    }
+
+    .section-headline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      color: var(--black);
+      line-height: 1.2;
+      margin-bottom: 40px;
+    }
+
+    /* SECTION DIVIDER WITH AMBER ORNAMENT */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 32px;
+    }
+    .section-divider .line {
+      flex-grow: 1;
+      height: 1px;
+      background-color: var(--rule);
+    }
+    .section-divider .marker {
+      color: var(--amber);
+      font-size: 0.8rem;
+      margin: 0 20px;
+      user-select: none;
+    }
+
+    /* PHOTO TREATMENT */
+    .photo-frame {
+      border: 1px solid var(--black);
+      overflow: hidden;
+      position: relative;
+      background-color: var(--gray-lighter);
+      transition: border-color 0.4s ease;
+    }
+    .photo-frame:hover {
+      border-color: var(--amber);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .photo-frame:hover img {
+      transform: scale(1.05);
+    }
+
+    /* BUTTONS */
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--white);
+      color: var(--black);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 18px 36px;
+      border: 1px solid var(--white);
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-solid:hover {
+      background-color: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 18px 36px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: var(--white);
+    }
+
+    /* BADGES */
+    .badge-hero {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 10px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* CROSSHATCH BACKGROUNDS */
+    .crosshatch-dark {
+      background-color: var(--black);
+      background-image: 
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 40px);
+    }
+
+    .crosshatch-light {
+      background-image: 
+        repeating-linear-gradient(0deg, rgba(17, 17, 17, 0.015) 0px, rgba(17, 17, 17, 0.015) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(17, 17, 17, 0.015) 0px, rgba(17, 17, 17, 0.015) 1px, transparent 1px, transparent 40px);
+    }
+
+    /* REVEAL ON SCROLL FLOW */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* NAVBAR styling */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--black);
+      z-index: 100;
+      transition: box-shadow 0.4s ease, height 0.4s ease;
+    }
+    header.scrolled {
+      height: 70px;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.8rem;
+      color: var(--black);
+      letter-spacing: -0.02em;
+    }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-link {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 16px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 110;
+    }
+    .hamburger span {
+      width: 100%;
+      height: 1px;
+      background-color: var(--black);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    /* MOBILE OVERLAY */
+    .mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--white);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 40px;
+    }
+    .mobile-overlay.open {
+      transform: translateY(0);
+    }
+    .mobile-nav-link {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--black);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .mobile-nav-link:hover {
+      color: var(--amber);
+    }
+
+    /* 1. HERO SECTION */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding-top: 120px;
+      padding-bottom: 80px;
+      border-bottom: 1px solid var(--black);
+    }
+    .hero-top-rule {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.15);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .hero-top-rule::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 1px;
+      background-color: var(--amber);
+    }
+    .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--white);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--white);
+      font-size: clamp(5rem, 14vw, 11rem);
+      line-height: 0.9;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero-amber-rule {
+      width: 100px;
+      height: 2px;
+      background-color: var(--amber);
+      margin-bottom: 28px;
+    }
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--white);
+      font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+      font-weight: 300;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .hero-body {
+      max-width: 600px;
+      color: var(--gray);
+      margin-bottom: 40px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .hero-badges-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 2. O FIRMIE SECTION */
+    #o-firmie {
+      background-color: var(--white);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-info-blocks {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .info-block {
+      border-left: 3px solid var(--black);
+      padding-left: 16px;
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+    .info-block-label {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 4px;
+    }
+    .info-block-value {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--black);
+    }
+
+    /* ABOUT RIGHT COLUMN DECORATIVE */
+    .about-decorative-box {
+      position: relative;
+      background-color: transparent;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .watermark-m {
+      font-family: var(--font-display);
+      font-size: 18rem;
+      line-height: 1;
+      color: #f0eeeb;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+    .architectural-frame {
+      border: 1px solid var(--black);
+      background-color: var(--white);
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .chimney-svg {
+      width: 100%;
+      height: 180px;
+      margin-bottom: 24px;
+    }
+    .architectural-frame .rule-divider {
+      width: 40px;
+      height: 1px;
+      background-color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .architectural-frame .frame-text {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    /* 3. USŁUGI SECTION */
+    #uslugi {
+      background-color: var(--off-white);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--black);
+      border-bottom: 1px solid var(--black);
+      margin-bottom: 60px;
+    }
+    .services-col {
+      padding: 50px;
+      position: relative;
+    }
+    .services-col:first-child {
+      border-right: 1px solid var(--black);
+    }
+    .services-col-header {
+      border-top: 3px solid var(--black);
+      padding-top: 20px;
+      margin-bottom: 30px;
+    }
+    .services-col-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--black);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .services-col-divider {
+      width: 60px;
+      height: 1px;
+      background-color: var(--amber);
+      margin-top: 12px;
+    }
+    .service-list {
+      list-style: none;
+    }
+    .service-item {
+      display: flex;
+      align-items: center;
+      padding: 18px 0 18px 12px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      font-family: var(--font-sans);
+      color: var(--black);
+      font-weight: 500;
+      font-size: 1rem;
+      border-left: 0px solid transparent;
+      transition: padding-left 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-left 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+      cursor: pointer;
+    }
+    .service-item:hover {
+      border-left: 3px solid var(--amber);
+      padding-left: 24px;
+      background-color: rgba(200, 146, 58, 0.02);
+    }
+    .service-item span.bullet {
+      color: var(--amber);
+      font-size: 0.8rem;
+      margin-right: 12px;
+    }
+
+    /* ADVANTAGES ROW */
+    .advantages-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .advantage-box {
+      border: 1px solid var(--black);
+      padding: 24px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--black);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-align: center;
+      transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+      background-color: transparent;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .advantage-box:hover {
+      background-color: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    /* 4. REALIZACJE SECTION */
+    #realizacje {
+      background-color: var(--white);
+    }
+    .realizacje-subtitle {
+      max-width: 600px;
+      margin-bottom: 60px;
+    }
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 120px;
+    }
+    .project-entry {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .project-entry.alternated {
+      grid-template-columns: 1.1fr 1fr;
+    }
+    .project-text-card {
+      position: relative;
+    }
+    .project-tag {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--amber);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+      position: relative;
+      z-index: 2;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      line-height: 1.25;
+      color: var(--black);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 2;
+    }
+    .project-desc {
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 2;
+    }
+    .project-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .pill-benefit {
+      border: 1px solid var(--amber-light);
+      background-color: rgba(200, 146, 58, 0.03);
+      color: var(--black);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.75rem;
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* PROJECT IMAGES */
+    .project-image-wrapper {
+      height: auto;
+      width: 100%;
+    }
+    .project-image-wrapper img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .project-double-images {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: auto;
+    }
+    .project-double-images .img-half {
+      height: auto;
+      width: 100%;
+    }
+
+    /* 5. KONTAKT SECTION */
+    #kontakt {
+      background-color: var(--black);
+    }
+    .kontakt-grid {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .contact-details {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .contact-phone-link {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      color: var(--white);
+      line-height: 1;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+    .contact-phone-link:hover {
+      color: var(--amber);
+    }
+    .contact-amber-line {
+      width: 60px;
+      height: 1px;
+      background-color: var(--amber);
+    }
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-info-item {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--gray);
+    }
+    .contact-info-item a:hover {
+      color: var(--white);
+    }
+
+    /* RIGHT SUMMARY CARD */
+    .contact-summary-card {
+      border: 1px solid var(--white);
+      background-color: transparent;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: var(--white);
+    }
+    .contact-summary-card .diamond-large {
+      font-size: 2rem;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .contact-summary-card h3 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .contact-summary-card .tagline {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+    }
+    .contact-summary-card .divider-line {
+      width: 100%;
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.15);
+      margin: 24px 0;
+    }
+    .contact-summary-card .scope-list {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 2.2;
+    }
+    .contact-summary-card .region-label {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      color: var(--amber);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    /* 6. FOOTER SECTION */
+    footer {
+      background-color: var(--black-deep);
+      padding: 80px 0 40px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      position: relative;
+      margin-bottom: 60px;
+    }
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+    }
+    /* Thin vertical dividers between footer columns on Desktop */
+    .footer-col.center-col {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0 40px;
+    }
+    .footer-col.right-col {
+      padding-left: 40px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--white);
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .footer-tag {
+      font-family: var(--font-sans);
+      color: var(--gray);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .footer-address-link, .footer-contact-text {
+      font-family: var(--font-sans);
+      color: var(--gray);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 6px;
+    }
+    .footer-address-link:hover {
+      color: var(--white);
+    }
+    .footer-tags-grid {
+      font-family: var(--font-sans);
+      color: var(--gray);
+      font-size: 0.75rem;
+      line-height: 2;
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid var(--amber);
+      padding-top: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .footer-copyright {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+    }
+
+    /* VERTICAL DECORATIVE ELEMENT (Desktop-Only Side Rail) */
+    .left-nav-rail {
+      position: fixed;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 80;
+    }
+    .left-nav-rail::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background-color: var(--rule);
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+    .left-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px 0;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+    }
+    .left-nav-dot {
+      width: 12px;
+      height: 12px;
+      background-color: var(--white);
+      border: 1px solid var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6px;
+      line-height: 1;
+      color: var(--gray);
+      margin-bottom: 6px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .left-nav-text {
+      writing-mode: vertical-rl;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      transition: color 0.4s ease;
+      white-space: nowrap;
+    }
+    .left-nav-item.active .left-nav-dot {
+      color: var(--amber);
+      border-color: var(--amber);
+      background-color: var(--white);
+    }
+    .left-nav-item.active .left-nav-text {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    /* SPECIFIC RESPONSIVENESS AND GUTTERING */
+    
+    /* Layout compensation on high-end screens to prevent left rail overlap */
+    @media (min-width: 1400px) {
+      body {
+        padding-left: 80px;
+      }
+      header {
+        left: 80px;
+        width: calc(100% - 80px);
+      }
+    }
+
+    @media (max-width: 1280px) {
+      .left-nav-rail {
+        display: none !important; /* Hide on smaller viewports */
+      }
+    }
+
+    @media (max-width: 992px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--black);
+      }
+      .advantages-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .project-entry, .project-entry.alternated {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      /* Keep normal stacked flow on mobile, remove alternate layout */
+      .project-entry.alternated .project-text-card {
+        order: 2;
+      }
+      .project-entry.alternated .project-image-wrapper {
+        order: 1;
+      }
+      .kontakt-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .footer-col.center-col, .footer-col.right-col {
+        border-left: none;
+        border-right: none;
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .desktop-nav {
+        display: none;
+      }
+      .section-padding {
+        padding: 60px 0;
+      }
+      .advantages-row {
+        grid-template-columns: 1fr;
+      }
+      .project-image-wrapper {
+        height: 300px;
+      }
+      .project-double-images {
+        height: 400px;
+      }
+    }
+
+    /* REDUCED MOTION SAFEGUARDS */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      * {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header id="main-header">
+    <div class="nav-container">
+      <a href="#hero" class="logo-text">MAGRO</a>
+      
+      <!-- DESKTOP NAV -->
+      <nav class="desktop-nav">
+        <a href="#o-firmie" class="nav-link">O firmie</a>
+        <a href="#uslugi" class="nav-link">Usługi</a>
+        <a href="#realizacje" class="nav-link">Realizacje</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </nav>
+
+      <!-- HAMBURGER BUTTON -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE OVERLAY MENU -->
+  <div class="mobile-overlay" id="mobile-menu">
+    <a href="#o-firmie" class="mobile-nav-link">O firmie</a>
+    <a href="#uslugi" class="mobile-nav-link">Usługi</a>
+    <a href="#realizacje" class="mobile-nav-link">Realizacje</a>
+    <a href="#kontakt" class="mobile-nav-link">Kontakt</a>
+  </div>
+
+  <!-- FIXED LEFT NAVIGATION RAIL (Desktop only) -->
+  <div class="left-nav-rail">
+    <a href="#o-firmie" class="left-nav-item" data-section="o-firmie">
+      <div class="left-nav-dot">◆</div>
+      <div class="left-nav-text">O firmie</div>
+    </a>
+    <a href="#uslugi" class="left-nav-item" data-section="uslugi">
+      <div class="left-nav-dot">◆</div>
+      <div class="left-nav-text">Usługi</div>
+    </a>
+    <a href="#realizacje" class="left-nav-item" data-section="realizacje">
+      <div class="left-nav-dot">◆</div>
+      <div class="left-nav-text">Realizacje</div>
+    </a>
+    <a href="#kontakt" class="left-nav-item" data-section="kontakt">
+      <div class="left-nav-dot">◆</div>
+      <div class="left-nav-text">Kontakt</div>
+    </a>
+  </div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="crosshatch-dark">
+      <div class="container-custom reveal">
+        <div class="hero-top-rule"></div>
+        <div class="hero-eyebrow">USŁUGI KOMINIARSKO-GAZOWE · ŁÓDŹ</div>
+        <h1 class="hero-h1">MAGRO</h1>
+        <div class="hero-amber-rule"></div>
+        <p class="hero-tagline">Wieloletnia wiedza. Rzetelne wykonanie. Łódź.</p>
+        <p class="hero-body">Kompleksowe usługi kominiarskie i gazowe — od kontroli i czyszczenia po montaż i modernizację instalacji.</p>
+        
+        <div class="hero-ctas">
+          <a href="tel:794812183" class="btn-solid">Zadzwoń: 794 812 183</a>
+          <a href="mailto:magroo@o2.pl" class="btn-outline">Napisz do nas</a>
+        </div>
+
+        <div class="hero-badges-wrapper">
+          <div class="badge-hero">Usługi Kominiarskie</div>
+          <div class="badge-hero">Instalacje Gazowe</div>
+          <div class="badge-hero">Kamera Inspekcyjna</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="section-divider">
+      <div class="line"></div>
+      <div class="marker">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- 2. O FIRMIE (About) -->
+    <section id="o-firmie" class="section-padding crosshatch-light">
+      <div class="container-custom">
+        <div class="about-grid">
+          
+          <!-- LEFT COLUMN: CONTENTS -->
+          <div class="reveal">
+            <div class="section-marker">
+              <span class="diamond">◆</span> O FIRMIE
+            </div>
+            <h2 class="section-headline">Doświadczenie, które mówi samo za siebie</h2>
+            <p style="margin-bottom: 30px;">
+              Firma Magro to wieloletni specjalista w dziedzinie usług kominiarskich i gazowych działający na terenie Łodzi i okolic. Wysoki poziom wiedzy i kompetencji, wynikający z wieloletniej działalności w branży, zapewnia klientom spełnienie oczekiwań i realizację powierzonych projektów. Każde zlecenie traktujemy z pełnym profesjonalizmem — od pierwszej rozmowy po końcowe odbiory.
+            </p>
+            
+            <div class="about-info-blocks">
+              <div class="info-block">
+                <div class="info-block-label">Lokalizacja biura</div>
+                <div class="info-block-value">Wólczańska 144/17, Łódź 90-527</div>
+              </div>
+              <div class="info-block">
+                <div class="info-block-label">Kontakt telefoniczny</div>
+                <div class="info-block-value">794 812 183</div>
+              </div>
+              <div class="info-block">
+                <div class="info-block-label">Poczta elektroniczna</div>
+                <div class="info-block-value">magroo@o2.pl</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: DECORATIVE -->
+          <div class="about-decorative-box reveal" style="transition-delay: 0.2s;">
+            <div class="watermark-m">M</div>
+            
+
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="section-divider">
+      <div class="line"></div>
+      <div class="marker">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- 3. USŁUGI (Services) -->
+    <section id="uslugi" class="section-padding">
+      <div class="container-custom">
+        <div class="reveal">
+          <div class="section-marker">
+            <span class="diamond">◆</span> ZAKRES USŁUG
+          </div>
+          <h2 class="section-headline">Co oferujemy</h2>
+        </div>
+
+        <div class="services-grid reveal">
+          
+          <!-- COLUMN 1 — KOMINIARSKIE -->
+          <div class="services-col">
+            <div class="services-col-header">
+              <h3 class="services-col-title">USŁUGI KOMINIARSKIE</h3>
+              <div class="services-col-divider"></div>
+            </div>
+            
+            <ul class="service-list">
+              <li class="service-item"><span class="bullet">◆</span>Kompleksowe usługi kominiarskie</li>
+              <li class="service-item"><span class="bullet">◆</span>Kontrola przewodów kamerą inspekcyjną</li>
+              <li class="service-item"><span class="bullet">◆</span>Uszczelnianie kominów</li>
+              <li class="service-item"><span class="bullet">◆</span>Montaż wkładów i nasad kominowych</li>
+              <li class="service-item"><span class="bullet">◆</span>Dobudowa kominów wolnostojących</li>
+            </ul>
+          </div>
+
+          <!-- COLUMN 2 — GAZOWE -->
+          <div class="services-col">
+            <div class="services-col-header">
+              <h3 class="services-col-title">USŁUGI GAZOWE</h3>
+              <div class="services-col-divider"></div>
+            </div>
+            
+            <ul class="service-list">
+              <li class="service-item"><span class="bullet">◆</span>Kontrola instalacji gazowych</li>
+              <li class="service-item"><span class="bullet">◆</span>Usuwanie nieszczelności gazowych</li>
+              <li class="service-item"><span class="bullet">◆</span>Modernizacja instalacji gazowej</li>
+              <li class="service-item"><span class="bullet">◆</span>Wykonywanie nowej instalacji gazowej</li>
+              <li class="service-item"><span class="bullet">◆</span>Montaż kotłów gazowych</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Four columns advantages -->
+        <div class="advantages-row reveal" style="transition-delay: 0.2s;">
+          <div class="advantage-box">Wieloletnie doświadczenie</div>
+          <div class="advantage-box">Rzetelne wykonanie</div>
+          <div class="advantage-box">Terminowość</div>
+          <div class="advantage-box">Łódź i okolice</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="section-divider">
+      <div class="line"></div>
+      <div class="marker">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- 4. REALIZACJE (Portfolio) -->
+    <section id="realizacje" class="section-padding">
+      <div class="container-custom">
+        <div class="reveal">
+          <div class="section-marker">
+            <span class="diamond">◆</span> REALIZACJE
+          </div>
+          <h2 class="section-headline">Nasze prace</h2>
+          <p class="realizacje-subtitle">Każda realizacja — solidnie, estetycznie, zgodnie z normami techniczno-budowlanymi.</p>
+        </div>
+
+        <div class="projects-stack">
+          
+          <!-- PROJECT 1 -->
+          <article class="project-entry reveal">
+            <!-- Text panel Left -->
+            <div class="project-text-card">
+              <div class="watermark-num">01</div>
+              <span class="project-tag">USŁUGI KOMINIARSKIE</span>
+              <h3 class="project-title">Montaż nasady obrotowej — turbowent</h3>
+              <p class="project-desc">
+                Zakończyliśmy montaż obrotowej nasady kominowej. Ta zmiana przynosi wymierne korzyści: lepszy ciąg kominowy, eliminację ciągu wstecznego oraz ochronę przewodu przed deszczem i śniegiem. Praca wykonana sprawnie, solidnie i z dbałością o szczelność.
+              </p>
+              <div class="project-pills">
+                <div class="pill-benefit">Lepszy ciąg</div>
+                <div class="pill-benefit">Brak ciągu wstecznego</div>
+                <div class="pill-benefit">Ochrona przed pogodą</div>
+              </div>
+            </div>
+            <!-- Image panel Right -->
+            <div class="project-image-wrapper photo-frame">
+              <img src="https://i.ibb.co/qYryRbjS/721387701-122107855125303519-7655561986676807113-n.jpg" alt="Montaż nasady obrotowej turbowent" loading="lazy">
+            </div>
+          </article>
+
+          <!-- PROJECT 2 (Alternated) -->
+          <article class="project-entry alternated reveal">
+            <!-- Image panel Left -->
+            <div class="project-image-wrapper photo-frame">
+              <img src="https://i.ibb.co/tpzbFkvh/705528535-122105198013303519-1821432382693278960-n.jpg" alt="Nowy komin spalinowy stacja Moya" loading="lazy">
+            </div>
+            <!-- Text panel Right -->
+            <div class="project-text-card">
+              <div class="watermark-num">02</div>
+              <span class="project-tag">MONTAŻ KOMINA</span>
+              <h3 class="project-title">Nowy komin spalinowy — stacja Moya</h3>
+              <p class="project-desc">
+                Montaż nowego komina spalinowego na stacji Moya. Instalacja solidnie zamocowana do elewacji budynku i wyprowadzona ponad dach. Całość wykonana estetycznie, zgodnie z obowiązującymi normami i wymaganiami technicznymi.
+              </p>
+              <div class="project-pills">
+                <div class="pill-benefit">Zgodnie z normami technicznymi</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3 -->
+          <article class="project-entry reveal">
+            <!-- Text panel Left -->
+            <div class="project-text-card">
+              <div class="watermark-num">03</div>
+              <span class="project-tag">INSTALACJE GAZOWE</span>
+              <h3 class="project-title">Nowa skrzynka gazowa i modernizacja instalacji</h3>
+              <p class="project-desc">
+                Kompleksowy montaż oraz modernizacja instalacji gazowej. Wykonanie nowej skrzynki gazowej wraz z estetycznym malowaniem instalacji na wymagany kolor żółty. Prace przeprowadzone zgodnie z przepisami i normami branżowymi.
+              </p>
+              <div class="project-pills">
+                <div class="pill-benefit">Instalacja gazowa</div>
+                <div class="pill-benefit">Malowanie na żółto</div>
+              </div>
+            </div>
+            <!-- Two images stacked 50/50 Right -->
+            <div class="project-double-images">
+              <div class="img-half photo-frame">
+                <img src="https://i.ibb.co/1Jn3tWzY/698900375-122103289641303519-7129928158831177776-n.jpg" alt="Instalacja gazowa szczegóły" loading="lazy">
+              </div>
+              <div class="img-half photo-frame">
+                <img src="https://i.ibb.co/6R3zPJFR/699479866-122103289593303519-9202561824015920081-n.jpg" alt="Skrzynka gazowa" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="section-divider">
+      <div class="line"></div>
+      <div class="marker">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- 5. KONTAKT -->
+    <section id="kontakt" class="section-padding crosshatch-dark">
+      <div class="container-custom">
+        <div class="kontakt-grid">
+          
+          <!-- LEFT INFO COLUMN -->
+          <div class="reveal">
+            <div class="section-marker">
+              <span class="diamond" style="color:var(--white);">◆</span> <span style="color:var(--gray-light);">KONTAKT</span>
+            </div>
+            <h2 class="section-headline" style="color: var(--white);">Skontaktuj się z nami</h2>
+            <p style="color: var(--gray); margin-bottom: 24px;">Zadzwoń lub napisz — wycenę przygotujemy bezpłatnie.</p>
+            
+            <div class="contact-details">
+              <a href="tel:794812183" class="contact-phone-link">794 812 183</a>
+              <div class="contact-amber-line"></div>
+              
+              <div class="contact-info-list">
+                <div class="contact-info-item">
+                  Email: <a href="mailto:magroo@o2.pl" style="color: var(--white); text-decoration: underline;">magroo@o2.pl</a>
+                </div>
+                <div class="contact-info-item">
+                  Biuro: <span style="color: var(--white);">Wólczańska 144/17 · Łódź 90-527</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT SUMMARY CARD -->
+          <div class="reveal" style="transition-delay: 0.2s;">
+            <div class="contact-summary-card">
+              <div class="diamond-large">◆</div>
+              <h3>Magro</h3>
+              <div class="tagline">Usługi kominiarsko-gazowe</div>
+              
+              <div class="divider-line"></div>
+              
+              <div class="scope-list">
+                Kominiarstwo · Kamera inspekcyjna · Uszczelnianie<br>
+                Wkłady i nasady · Kominy wolnostojące<br>
+                Instalacje gazowe · Montaż kotłów
+              </div>
+              
+              <div class="divider-line"></div>
+              
+              <div class="region-label">Łódź i okolice</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer>
+    <div class="container-custom">
+      <div class="footer-grid">
+        
+        <!-- LEFT COL -->
+        <div class="footer-col">
+          <div class="footer-logo">MAGRO</div>
+          <div class="footer-tag">Usługi Kominiarsko-Gazowe</div>
+        </div>
+
+        <!-- CENTER COL -->
+        <div class="footer-col center-col">
+          <a href="https://maps.google.com/?q=Wólczańska+144/17,+Łódź+90-527" target="_blank" rel="noopener noreferrer" class="footer-address-link">
+            ul. Wólczańska 144/17<br>90-527 Łódź
+          </a>
+          <div class="footer-contact-text" style="margin-top: 10px;">
+            Tel: <a href="tel:794812183" style="color: var(--white); font-weight: 500;">794 812 183</a><br>
+            Email: <a href="mailto:magroo@o2.pl" style="color: var(--white); font-weight: 500;">magroo@o2.pl</a>
+          </div>
+        </div>
+
+        <!-- RIGHT COL -->
+        <div class="footer-col right-col">
+          <div class="footer-tags-grid">
+            Kominiarstwo · Instalacje Gazowe · Łódź i region łódzki. Profesjonalna diagnostyka przewodów i doradztwo techniczne.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM BAR -->
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          © 2026 MAGRO Usługi Kominiarsko-Gazowe | Łódź
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE MENU TOGGLE
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    hamburgerBtn.addEventListener('click', () => {
+      hamburgerBtn.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburgerBtn.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // SCROLLING HEADER EFFECT & ACTIVE LINKS Tracking
+    const header = document.getElementById('main-header');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const railItems = document.querySelectorAll('.left-nav-item');
+
+    window.addEventListener('scroll', () => {
+      // Header shadow / height reduction
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+
+      // Highlight active section link & rail item on scroll
+      let currentSectionId = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.offsetHeight;
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+          currentSectionId = section.getAttribute('id');
+        }
+      });
+
+      // Synchronize Desktop Navbar Link Active State
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        }
+      });
+
+      // Synchronize Side Rail Active State
+      railItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('data-section') === currentSectionId) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // REVEAL ON SCROLL INTERSECTION OBSERVER
+    const revealElements = document.querySelectorAll('.reveal');
+    const observerOptions = {
+      root: null,
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // Once revealed, no need to keep observing that element
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+  </script>
+</body>
+</html>
